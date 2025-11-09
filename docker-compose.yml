@@ -1,0 +1,24 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: ./src/server/Dockerfile
+    container_name: transcript_server
+    ports:
+      - "4001:4001"
+    networks:
+      - transcript_net
+
+  client:
+    build:
+      context: .
+      dockerfile: ./src/client/Dockerfile
+    container_name: transcript_client
+    depends_on:
+      - server
+    networks:
+      - transcript_net
+
+networks:
+  transcript_net:
+    driver: bridge
